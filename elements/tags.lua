@@ -627,7 +627,7 @@ local function enableTimer(timer)
 		frame:SetScript('OnUpdate', function(self, elapsed)
 			if(total >= timer) then
 				for fs in next, strings do
-					if(fs.__owner:IsShown() and unitExists(fs.__owner.__unit)) then
+					if(fs.__owner:IsVisible() and unitExists(fs.__owner.__unit)) then
 						fs:UpdateTag()
 					end
 				end
