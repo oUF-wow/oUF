@@ -559,14 +559,15 @@ local getCondition
 do
 	local aliases = {
 		raid40 = '[@raid26,exists] show;',
-		raid25 = '[@raid11,exists] show;',
+		raid25 = '[@raid21,exists] show;',
+		raid20 = '[@raid11,exists] show;',
 		raid10 = '[@raid6,exists] show;',
 		raid = '[@raid1,exists] show;',
 		party = '[@raid1,exists] hide; [@party1,exists] show;',
 		solo = '[@raid1,exists] hide; [@party1,exists] hide; [@player,exists] show;',
 	}
 
-	local order = {'raid40', 'raid25', 'raid10', 'raid', 'party', 'solo'}
+	local order = {'raid40', 'raid25', 'raid20', 'raid10', 'raid', 'party', 'solo'}
 
 	function getCondition(...)
 		local requested = {}
