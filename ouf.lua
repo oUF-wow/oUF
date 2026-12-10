@@ -565,6 +565,7 @@ do
 		raid = '[@raid1,exists] show;',
 		party = '[@raid1,exists] hide; [@party1,exists] show;',
 		solo = '[@raid1,exists] hide; [@party1,exists] hide; [@player,exists] show;',
+		hide = '',
 	}
 
 	local order = {'raid40', 'raid25', 'raid20', 'raid10', 'raid', 'party', 'solo'}
