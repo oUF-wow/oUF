@@ -557,28 +557,33 @@ end
 
 local getCondition
 do
-	local conditions = {
+	local aliases = {
 		raid40 = '[@raid26,exists] show;',
-		raid25 = '[@raid11,exists] show;',
+		raid25 = '[@raid21,exists] show;',
+		raid20 = '[@raid11,exists] show;',
 		raid10 = '[@raid6,exists] show;',
-		raid = '[group:raid] show;',
-		party = '[group:party,nogroup:raid] show;',
-		solo = '[@player,exists,nogroup:party] show;',
+		raid = '[@raid1,exists] show;',
+		party = '[@raid1,exists] hide; [@party1,exists] show;',
+		solo = '[@raid1,exists] hide; [@party1,exists] hide; [@player,exists] show;',
+		hide = '',
 	}
 
+	local order = {'raid40', 'raid25', 'raid20', 'raid10', 'raid', 'party', 'solo'}
+
 	function getCondition(...)
-		local cond = ''
-
+		local requested = {}
 		for i = 1, select('#', ...) do
-			local short = select(i, ...)
+			requested[(select(i, ...))] = true
+		end
 
-			local condition = conditions[short]
-			if(condition) then
-				cond = cond .. condition
+		local conditions = ''
+		for _, short in ipairs(order) do
+			if(requested[short]) then
+				conditions = conditions .. aliases[short]
 			end
 		end
 
-		return cond .. 'hide'
+		return conditions .. 'hide'
 	end
 end
 
